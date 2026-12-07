@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🍬 حلوى المفرد والمثنى والجمع</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap');
+
+    :root {
+      --bg-top: #ffe8f2;
+      --bg-bottom: #fff9ec;
+      --card-bg: #ffffff;
+      --primary: #b8336a;
+      --primary-dark: #8c214d;
+      --text-main: #2d232e;
+      --gold: #d4a017;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-decorations {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .toy-block {
+      position: absolute;
+      width: clamp(44px, 6vw, 64px);
+      height: clamp(44px, 6vw, 64px);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: clamp(18px, 3vw, 26px);
+      color: #fff;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08), inset 0 -4px 0 rgba(0,0,0,0.14);
+      animation: bobBlock 5s ease-in-out infinite alternate;
+      opacity: 0.85;
+    }
+    .b1 { background: #ff6b9d; top: 10%; right: 4%; transform: rotate(-10deg); }
+    .b2 { background: #4cc9f0; top: 38%; left: 4%; transform: rotate(12deg); animation-delay: 1.4s; }
+    .b3 { background: #ffbe0b; bottom: 20%; right: 5%; transform: rotate(8deg); animation-delay: 2.2s; color: #523800; }
+    .b4 { background: #9b5de5; top: 68%; left: 5%; transform: rotate(-12deg); animation-delay: 0.9s; }
+
+    @keyframes bobBlock {
+      0% { transform: translateY(0px) rotate(-8deg); }
+      100% { transform: translateY(-18px) rotate(10deg); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: auto;
+      padding: clamp(14px, 3vw, 28px);
+    }
+
+    h1 {
+      margin: 4px 0 14px;
+      font-size: clamp(24px, 4.5vw, 40px);
+      font-weight: 900;
+      color: var(--primary);
+      text-shadow: 0 2px 0 #ffffff;
+    }
+
+    .candy-stage {
+      background: linear-gradient(135deg, #fff0f6 0%, #fff9e6 100%);
+      border-radius: 26px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(184, 51, 106, 0.14);
+      padding: clamp(12px, 2.5vw, 20px);
+      margin-bottom: 18px;
+    }
+
+    .candy-tray {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(8px, 2vw, 16px);
+      flex-wrap: wrap;
+      min-height: 70px;
+    }
+
+    .candy-piece {
+      font-size: clamp(32px, 5vw, 48px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(52px, 8vw, 72px);
+      height: clamp(52px, 8vw, 72px);
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.07);
+      animation: idleSweet 2.4s ease-in-out infinite alternate;
+    }
+    .candy-piece:nth-child(2n) { animation-delay: 0.4s; }
+    .candy-piece:nth-child(3n) { animation-delay: 0.8s; }
+
+    @keyframes idleSweet {
+      0% { transform: translateY(0) rotate(-4deg); }
+      100% { transform: translateY(-6px) rotate(4deg); }
+    }
+
+    .candy-win-dance .candy-piece {
+      animation: sweetCelebrate 0.6s ease infinite alternate;
+    }
+    .candy-win-dance .candy-piece:nth-child(2) { animation-delay: 0.1s; }
+    .candy-win-dance .candy-piece:nth-child(3) { animation-delay: 0.2s; }
+    .candy-win-dance .candy-piece:nth-child(4) { animation-delay: 0.3s; }
+    .candy-win-dance .candy-piece:nth-child(5) { animation-delay: 0.4s; }
+
+    @keyframes sweetCelebrate {
+      0% { transform: translateY(0) scale(1) rotate(-10deg); }
+      100% { transform: translateY(-16px) scale(1.2) rotate(12deg); }
+    }
+
+    .candy-caption {
+      margin-top: 8px;
+      font-size: clamp(14px, 2.2vw, 18px);
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    section {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: clamp(20px, 4vw, 32px);
+      box-shadow: 0 10px 30px rgba(45, 35, 46, 0.09);
+      border: 3px solid #ffe5f0;
+    }
+
+    .intro-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 460px;
+      margin: 16px auto 20px;
+    }
+
+    .mini-rule {
+      padding: 12px 16px;
+      border-radius: 18px;
+      font-weight: 800;
+      font-size: clamp(15px, 2.4vw, 19px);
+    }
+    .r1 { background: #fff3cd; color: #7a5200; }
+    .r2 { background: #ffe0ec; color: #801b3c; }
+    .r3 { background: #ebe4ff; color: #3c2280; }
+
+    input#studentName {
+      font: inherit;
+      font-size: clamp(16px, 2.5vw, 20px);
+      font-weight: 700;
+      text-align: center;
+      border: 3px solid #f7c6dc;
+      border-radius: 18px;
+      padding: 14px 18px;
+      width: 100%;
+      max-width: 420px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+    input#studentName:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-main {
+      font: inherit;
+      font-size: clamp(18px, 2.8vw, 23px);
+      font-weight: 800;
+      background: linear-gradient(135deg, #d63d7a, #a62458);
+      color: #fff;
+      border: 0;
+      border-radius: 20px;
+      padding: 14px 36px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #78153d;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-main:hover { transform: translateY(-2px); }
+    .btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 #78153d; }
+
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: clamp(15px, 2.4vw, 20px);
+      margin-bottom: 10px;
+      background: #fff3f8;
+      padding: 10px 18px;
+      border-radius: 16px;
+      color: var(--primary-dark);
+    }
+
+    progress {
+      width: 100%;
+      height: 14px;
+      border-radius: 10px;
+      overflow: hidden;
+      accent-color: #d63d7a;
+      margin-bottom: 16px;
+    }
+
+    .word-box {
+      background: linear-gradient(135deg, #fffdf7, #fff4dc);
+      border: 3px dashed #ffb703;
+      border-radius: 24px;
+      padding: clamp(16px, 3vw, 26px);
+      margin: 10px 0 18px;
+    }
+
+    .word-emoji {
+      font-size: clamp(40px, 6vw, 58px);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    #questionWord {
+      margin: 0;
+      font-size: clamp(32px, 6.5vw, 54px);
+      font-weight: 900;
+      color: #2d232e;
+    }
+
+    /* الأزرار قائمة تحت بعض */
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 460px;
+      margin: 0 auto 14px;
+    }
+
+    .choice-btn {
+      font: inherit;
+      font-size: clamp(20px, 3.2vw, 28px);
+      font-weight: 900;
+      width: 100%;
+      border: 0;
+      border-radius: 20px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+    }
+
+    .choice-btn[data-type="مفرد"] {
+      background: #ffd166;
+      color: #5c3d00;
+      box-shadow: 0 5px 0 #d9a734;
+    }
+    .choice-btn[data-type="مثنى"] {
+      background: #ff9ebb;
+      color: #61122c;
+      box-shadow: 0 5px 0 #d46c8d;
+    }
+    .choice-btn[data-type="جمع"] {
+      background: #b8a4ff;
+      color: #2f1875;
+      box-shadow: 0 5px 0 #8a72db;
+    }
+
+    .choice-btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .choice-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.2); }
+    .choice-btn:disabled { cursor: default; }
+
+    .shake {
+      animation: shakeAnim 0.4s ease;
+    }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    #feedbackMsg {
+      min-height: 50px;
+      font-size: clamp(16px, 2.5vw, 21px);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+    }
+
+    .certificate {
+      background: linear-gradient(135deg, #fffdf7 0%, #fff6e0 100%);
+      border: 8px double var(--gold);
+      border-radius: 24px;
+      padding: clamp(20px, 4vw, 30px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.22);
+      margin-bottom: 20px;
+    }
+
+    .cert-badge { font-size: clamp(48px, 7vw, 68px); line-height: 1; margin-bottom: 6px; }
+    .cert-title { font-size: clamp(24px, 4vw, 32px); font-weight: 900; color: #9e7306; margin: 4px 0 10px; }
+    .cert-body { font-size: clamp(16px, 2.5vw, 20px); line-height: 1.8; color: #3d3522; }
+
+    .cert-student {
+      display: inline-block;
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 900;
+      color: var(--primary);
+      border-bottom: 3px dashed var(--gold);
+      padding: 2px 18px;
+      margin: 6px 0;
+    }
+
+    .cert-score-box {
+      background: #ffffff;
+      border: 2px solid #f0d78c;
+      border-radius: 16px;
+      padding: 10px 20px;
+      display: inline-block;
+      margin: 12px 0;
+      font-size: clamp(18px, 3vw, 23px);
+      font-weight: 900;
+      color: #147d5a;
+    }
+
+    .cert-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #ead598;
+      font-size: clamp(13px, 2vw, 16px);
+      font-weight: 800;
+      color: #6e5a24;
+    }
+
+    footer {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: clamp(13px, 2.1vw, 16px);
+      font-weight: 700;
+      line-height: 1.9;
+      color: #3b2d3a;
+      border: 2px solid #ffffff;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="bg-decorations" aria-hidden="true">
+    <div class="toy-block b1">أ</div>
+    <div class="toy-block b2">ب</div>
+    <div class="toy-block b3">ت</div>
+    <div class="toy-block b4">ث</div>
+  </div>
+
+  <main>
+    <h1>🍬 المفرد والمثنى والجمع</h1>
+
+    <div class="candy-stage">
+      <div id="candyTray" class="candy-tray">
+        <div class="candy-piece">🍬</div>
+        <div class="candy-piece">🍩</div>
+        <div class="candy-piece">🧁</div>
+        <div class="candy-piece">🍭</div>
+        <div class="candy-piece">🍪</div>
+      </div>
+      <div id="candyCaption" class="candy-caption">اجمعي الحلويات بإجابتك الصحيحة</div>
+    </div>
+
+    <section id="startScreen">
+      <h2 style="margin-top:0; color:#b8336a;">لعبة المفرد والمثنى والجمع</h2>
+      <p style="font-size:17px; margin-bottom:10px;">اختاري الكلمة الصحيحة:</p>
+
+      <div class="intro-list">
+        <div class="mini-rule r1">🍬 مفرد (واحد)</div>
+        <div class="mini-rule r2">🍬🍬 مثنى (اثنان)</div>
+        <div class="mini-rule r3">🍬🍬🍬 جمع (ثلاثة فأكثر)</div>
+      </div>
+
+      <input id="studentName" type="text" placeholder="اسم الطالبة (اختياري)" maxlength="45">
+      <br>
+      <button class="btn-main" onclick="startGame()">ابدئي اللعب 🍭</button>
+    </section>
+
+    <section id="playScreen" hidden>
+      <div class="hud">
+        <span id="stationLabel">السؤال 1 من 10</span>
+        <span id="scoreLabel">النجوم: 0 ⭐</span>
+      </div>
+      <progress id="progressBar" max="10" value="0"></progress>
+
+      <p style="font-weight:800; margin:0; color:#6b4c5e;">ما نوع هذه الكلمة؟</p>
+      <div class="word-box">
+        <span id="wordEmoji" class="word-emoji">🍬</span>
+        <h2 id="questionWord">كِتَابٌ</h2>
+      </div>
+
+      <div class="choices">
+        <button class="choice-btn" data-type="مفرد" onclick="checkAnswer('مفرد', this)">مفرد</button>
+        <button class="choice-btn" data-type="مثنى" onclick="checkAnswer('مثنى', this)">مثنى</button>
+        <button class="choice-btn" data-type="جمع" onclick="checkAnswer('جمع', this)">جمع</button>
+      </div>
+
+      <div id="feedbackMsg" aria-live="polite"></div>
+      <button id="nextBtn" class="btn-main" hidden onclick="nextQuestion()">السؤال التالي ←</button>
+    </section>
+
+    <section id="endScreen" hidden>
+      <div class="certificate">
+        <div class="cert-badge">🏆</div>
+        <div class="cert-title">شهادة تقدير</div>
+        <div class="cert-body">
+          تُمنح هذه الشهادة للطالبة:<br>
+          <span class="cert-student" id="certName">بطلة اللغة العربية</span><br>
+          لإتمامها لعبة <strong>(المفرد والمثنى والجمع)</strong><br>
+          <div class="cert-score-box" id="certScore">الدرجة: 10 من 10 ⭐⭐⭐</div>
+        </div>
+        <div class="cert-footer">
+          <span>الصف: ٢ / ٣</span>
+          <span>المدرسة: إبتدائية الثامنه والسبعون</span>
+          <span>المعلمة: رابعه اليزيدي</span>
+        </div>
+      </div>
+
+      <button class="btn-main" onclick="startGame()">إعادة اللعب بأسئلة جديدة 🔄</button>
+    </section>
+
+    <footer>
+      <div>اعداد الطالبة: <strong>حور سيد عظيم</strong> | الصف: <strong>٢ / ٣</strong></div>
+      <div>المدرسة: <strong>إبتدائية الثامنه والسبعون</strong> | معلمة الصف: <strong>رابعه اليزيدي</strong></div>
+    </footer>
+  </main>
+
+  <script>
+    const SOUNDS = {
+      win: new Audio('win.mp3'),
+      wrong: new Audio('wrong.mp3'),
+      fanfare: new Audio('fanfare.mp3')
+    };
+
+    function playSound(type) {
+      const audio = SOUNDS[type];
+      if (!audio) return;
+      try {
+        audio.currentTime = 0;
+        const p = audio.play();
+        if (p !== undefined) p.catch(() => {});
+      } catch (e) {}
+    }
+
+    const QUESTION_BANK = [
+      { word: 'كِتَابٌ', type: 'مفرد', emoji: '📘', hint: 'كِتَابٌ يدل على واحد' },
+      { word: 'قَلَمٌ', type: 'مفرد', emoji: '✏️', hint: 'قَلَمٌ يدل على واحد' },
+      { word: 'فَرَاشَةٌ', type: 'مفرد', emoji: '🦋', hint: 'فَرَاشَةٌ تدل على واحدة' },
+      { word: 'نَجْمَةٌ', type: 'مفرد', emoji: '⭐', hint: 'نَجْمَةٌ تدل على واحدة' },
+      { word: 'شَجَرَةٌ', type: 'مفرد', emoji: '🌳', hint: 'شَجَرَةٌ تدل على واحدة' },
+      { word: 'عُصْفُورٌ', type: 'مفرد', emoji: '🐦', hint: 'عُصْفُورٌ يدل على واحد' },
+      { word: 'تُفَّاحَةٌ', type: 'مفرد', emoji: '🍎', hint: 'تُفَّاحَةٌ تدل على واحدة' },
+      { word: 'بَيْتٌ', type: 'مفرد', emoji: '🏠', hint: 'بَيْتٌ يدل على واحد' },
+      { word: 'وَرْدَةٌ', type: 'مفرد', emoji: '🌹', hint: 'وَرْدَةٌ تدل على واحدة' },
+      { word: 'سَمَكَةٌ', type: 'مفرد', emoji: '🐟', hint: 'سَمَكَةٌ تدل على واحدة' },
+      { word: 'حَلْوَى', type: 'مفرد', emoji: '🍬', hint: 'حَلْوَى تدل على واحدة' },
+      { word: 'كَعْكَةٌ', type: 'مفرد', emoji: '🧁', hint: 'كَعْكَةٌ تدل على واحدة' },
+      { word: 'بِنْتٌ', type: 'مفرد', emoji: '👧', hint: 'بِنْتٌ تدل على واحدة' },
+      { word: 'مَدْرَسَةٌ', type: 'مفرد', emoji: '🏫', hint: 'مَدْرَسَةٌ تدل على واحدة' },
+      { word: 'شَمْسٌ', type: 'مفرد', emoji: '☀️', hint: 'شَمْسٌ تدل على واحدة' },
+
+      { word: 'كِتَابَانِ', type: 'مثنى', emoji: '📘📘', hint: 'كِتَابَانِ يدل على اثنين' },
+      { word: 'قَلَمَانِ', type: 'مثنى', emoji: '✏️✏️', hint: 'قَلَمَانِ يدل على اثنين' },
+      { word: 'فَرَاشَتَانِ', type: 'مثنى', emoji: '🦋🦋', hint: 'فَرَاشَتَانِ تدل على اثنتين' },
+      { word: 'نَجْمَتَانِ', type: 'مثنى', emoji: '⭐⭐', hint: 'نَجْمَتَانِ تدل على اثنتين' },
+      { word: 'شَجَرَتَانِ', type: 'مثنى', emoji: '🌳🌳', hint: 'شَجَرَتَانِ تدل على اثنتين' },
+      { word: 'عُصْفُورَانِ', type: 'مثنى', emoji: '🐦🐦', hint: 'عُصْفُورَانِ يدل على اثنين' },
+      { word: 'تُفَّاحَتَانِ', type: 'مثنى', emoji: '🍎🍎', hint: 'تُفَّاحَتَانِ تدل على اثنتين' },
+      { word: 'بَيْتَانِ', type: 'مثنى', emoji: '🏠🏠', hint: 'بَيْتَانِ يدل على اثنين' },
+      { word: 'وَرْدَتَانِ', type: 'مثنى', emoji: '🌹🌹', hint: 'وَرْدَتَانِ تدل على اثنتين' },
+      { word: 'طَالِبَتَانِ', type: 'مثنى', emoji: '👧👧', hint: 'طَالِبَتَانِ تدل على اثنتين' },
+      { word: 'حَلْوَيَانِ', type: 'مثنى', emoji: '🍬🍬', hint: 'حَلْوَيَانِ يدل على اثنين' },
+      { word: 'كَعْكَتَانِ', type: 'مثنى', emoji: '🧁🧁', hint: 'كَعْكَتَانِ تدل على اثنتين' },
+      { word: 'بِنْتَانِ', type: 'مثنى', emoji: '👧👧', hint: 'بِنْتَانِ تدل على اثنتين' },
+      { word: 'مَدْرَسَتَانِ', type: 'مثنى', emoji: '🏫🏫', hint: 'مَدْرَسَتَانِ تدل على اثنتين' },
+      { word: 'قِطَّتَانِ', type: 'مثنى', emoji: '🐱🐱', hint: 'قِطَّتَانِ تدل على اثنتين' },
+
+      { word: 'كُتُبٌ', type: 'جمع', emoji: '📚', hint: 'كُتُبٌ تدل على ثلاثة فأكثر' },
+      { word: 'أَقْلَامٌ', type: 'جمع', emoji: '🖍️', hint: 'أَقْلَامٌ تدل على ثلاثة فأكثر' },
+      { word: 'فَرَاشَاتٌ', type: 'جمع', emoji: '🦋🦋🦋', hint: 'فَرَاشَاتٌ تدل على ثلاثة فأكثر' },
+      { word: 'نُجُومٌ', type: 'جمع', emoji: '✨', hint: 'نُجُومٌ تدل على ثلاثة فأكثر' },
+      { word: 'أَشْجَارٌ', type: 'جمع', emoji: '🌲🌳🌴', hint: 'أَشْجَارٌ تدل على ثلاثة فأكثر' },
+      { word: 'عَصَافِيرُ', type: 'جمع', emoji: '🐦🐦🐦', hint: 'عَصَافِيرُ تدل على ثلاثة فأكثر' },
+      { word: 'بُيُوتٌ', type: 'جمع', emoji: '🏘️', hint: 'بُيُوتٌ تدل على ثلاثة فأكثر' },
+      { word: 'وُرُودٌ', type: 'جمع', emoji: '💐', hint: 'وُرُودٌ تدل على ثلاثة فأكثر' },
+      { word: 'طَالِبَاتٌ', type: 'جمع', emoji: '👧👧👧', hint: 'طَالِبَاتٌ تدل على ثلاثة فأكثر' },
+      { word: 'أَسْمَاكٌ', type: 'جمع', emoji: '🐠🐟🐡', hint: 'أَسْمَاكٌ تدل على ثلاثة فأكثر' },
+      { word: 'حَلْوَيَاتٌ', type: 'جمع', emoji: '🍬🍭🍩', hint: 'حَلْوَيَاتٌ تدل على ثلاثة فأكثر' },
+      { word: 'كَعْكَاتٌ', type: 'جمع', emoji: '🧁🧁🧁', hint: 'كَعْكَاتٌ تدل على ثلاثة فأكثر' },
+      { word: 'بَنَاتٌ', type: 'جمع', emoji: '👧👧👧', hint: 'بَنَاتٌ تدل على ثلاثة فأكثر' },
+      { word: 'مَدَارِسُ', type: 'جمع', emoji: '🏫🏫🏫', hint: 'مَدَارِسُ تدل على ثلاثة فأكثر' },
+      { word: 'قِطَطٌ', type: 'جمع', emoji: '🐱🐱🐱', hint: 'قِطَطٌ تدل على ثلاثة فأكثر' }
+    ];
+
+    const TOTAL_QUESTIONS = 10;
+    let currentRoundQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let isAnswered = false;
+    let firstTry = true;
+
+    const $ = id => document.getElementById(id);
+
+    function getShuffledQuestions() {
+      const copy = [...QUESTION_BANK];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, TOTAL_QUESTIONS);
+    }
+
+    function triggerCandyWin(text) {
+      const tray = $('candyTray');
+      tray.classList.remove('candy-win-dance');
+      void tray.offsetWidth;
+      tray.classList.add('candy-win-dance');
+      $('candyCaption').textContent = text;
+      setTimeout(() => tray.classList.remove('candy-win-dance'), 1500);
+    }
+
+    function startGame() {
+      stopConfetti();
+      currentRoundQuestions = getShuffledQuestions();
+      currentIndex = 0;
+      score = 0;
+
+      $('startScreen').hidden = true;
+      $('endScreen').hidden = true;
+      $('playScreen').hidden = false;
+      $('candyCaption').textContent = 'اجمعي الحلويات بإجابتك الصحيحة';
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      isAnswered = false;
+      firstTry = true;
+      const item = currentRoundQuestions[currentIndex];
+
+      $('stationLabel').textContent = `السؤال ${currentIndex + 1} من ${TOTAL_QUESTIONS}`;
+      $('scoreLabel').textContent = `النجوم: ${score} ⭐`;
+      $('progressBar').value = currentIndex;
+
+      $('wordEmoji').textContent = item.emoji;
+      $('questionWord').textContent = item.word;
+
+      $('feedbackMsg').textContent = '';
+      $('feedbackMsg').style.background = 'transparent';
+      $('nextBtn').hidden = true;
+
+      document.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.classList.remove('shake');
+      });
+    }
+
+    function checkAnswer(selectedType, btnElement) {
+      if (isAnswered) return;
+      const item = currentRoundQuestions[currentIndex];
+
+      if (selectedType === item.type) {
+        isAnswered = true;
+        playSound('win');
+        if (firstTry) score++;
+
+        triggerCandyWin('إجابة صحيحة — الحلويات تحتفل 🍬✨');
+
+        $('feedbackMsg').textContent = `صحيح (${item.hint})`;
+        $('feedbackMsg').style.background = '#d8f8ec';
+        $('feedbackMsg').style.color = '#0f6b4d';
+
+        $('scoreLabel').textContent = `النجوم: ${score} ⭐`;
+        $('progressBar').value = currentIndex + 1;
+
+        document.querySelectorAll('.choice-btn').forEach(btn => {
+          btn.disabled = true;
+          if (btn.dataset.type !== selectedType) btn.style.opacity = '0.4';
+        });
+
+        $('nextBtn').textContent = (currentIndex === TOTAL_QUESTIONS - 1) ? 'عرض شهادة التقدير 🏆' : 'السؤال التالي ←';
+        $('nextBtn').hidden = false;
+      } else {
+        firstTry = false;
+        playSound('wrong');
+        btnElement.classList.remove('shake');
+        void btnElement.offsetWidth;
+        btnElement.classList.add('shake');
+
+        $('feedbackMsg').textContent = 'حاولي مرة أخرى';
+        $('feedbackMsg').style.background = '#fff0d6';
+        $('feedbackMsg').style.color = '#9c5708';
+      }
+    }
+
+    function nextQuestion() {
+      if (!isAnswered) return;
+      currentIndex++;
+      if (currentIndex < TOTAL_QUESTIONS) renderQuestion();
+      else showCertificate();
+    }
+
+    function showCertificate() {
+      $('playScreen').hidden = true;
+      $('endScreen').hidden = false;
+
+      const typedName = $('studentName').value.trim();
+      $('certName').textContent = typedName || 'بطلة اللغة العربية';
+
+      const stars = score >= 8 ? '⭐⭐⭐' : (score >= 5 ? '⭐⭐' : '⭐');
+      $('certScore').textContent = `الدرجة: ${score} من ${TOTAL_QUESTIONS} ${stars}`;
+
+      triggerCandyWin('مبروك إتمام اللعبة 🎉🍭');
+      playSound('fanfare');
+      startConfetti();
+    }
+
+    let confettiAnimId;
+    function startConfetti() {
+      const canvas = $('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#ffd166', '#ff9ebb', '#b8a4ff', '#06d6a0', '#4cc9f0'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: Math.random() * 3 + 2,
+        angle: Math.random() * 360
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.angle += 4;
+          if (p.y > canvas.height) p.y = -10;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnimId);
+      const canvas = $('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  </script>
+</body>
+</html>
